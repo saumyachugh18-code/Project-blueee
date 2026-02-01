@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Mr. Piyush Gupta</title>
+
+    <!-- Elegant Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --ice-dark: #0f172a;
+            --ice-main: #3b82f6;
+            --ice-soft: #dbeafe;
+            --ice-glass: rgba(255,255,255,0.88);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            height: 100vh;
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top, #e0f2fe, #f8fafc);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            color: var(--ice-dark);
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            color: rgba(59, 130, 246, 0.22);
+            animation: float 10s linear infinite;
+            user-select: none;
+            pointer-events: none;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(110vh) scale(0.6);
+                opacity: 0;
+            }
+            30% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-15vh) scale(1.1);
+                opacity: 0;
+            }
+        }
+
+        /* Top banner */
+        .banner {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 36px 20px;
+            text-align: center;
+            background: var(--ice-glass);
+            backdrop-filter: blur(16px);
+            box-shadow: 0 14px 36px rgba(15,23,42,0.18);
+            z-index: 100;
+        }
+
+        .banner h1 {
+            margin: 0;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 4vw, 3.1rem);
+            color: var(--ice-dark);
+            line-height: 1.25;
+        }
+
+        /* Evasive buttons */
+        .evasive-btn {
+            padding: 15px 44px;
+            font-size: 1.15rem;
+            background: white;
+            border: 2px solid var(--ice-main);
+            border-radius: 999px;
+            cursor: pointer;
+            position: fixed;
+            font-weight: 600;
+            color: var(--ice-dark);
+            transition: all 0.12s ease-out;
+            box-shadow: 0 12px 26px rgba(15,23,42,0.14);
+            z-index: 50;
+        }
+
+        /* Main CTA */
+        #realBtn {
+            padding: 24px 56px;
+            font-size: 1.3rem;
+            background: linear-gradient(135deg, #3b82f6, #60a5fa);
+            color: white;
+            border: none;
+            border-radius: 999px;
+            cursor: pointer;
+            font-weight: 800;
+            box-shadow: 0 24px 55px rgba(59,130,246,0.55);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            z-index: 10;
+            max-width: 90%;
+            text-align: center;
+            animation: glow 2.4s infinite;
+        }
+
+        #realBtn:hover {
+            transform: scale(1.13);
+            box-shadow: 0 32px 70px rgba(59,130,246,0.8);
+        }
+
+        @keyframes glow {
+            0% {
+                box-shadow: 0 24px 55px rgba(59,130,246,0.45);
+            }
+            50% {
+                box-shadow: 0 34px 75px rgba(59,130,246,0.8);
+            }
+            100% {
+                box-shadow: 0 24px 55px rgba(59,130,246,0.45);
+            }
+        }
+
+        /* Success card */
+        #success {
+            display: none;
+            background: white;
+            padding: 80px 70px;
+            border-radius: 44px;
+            text-align: center;
+            box-shadow: 0 50px 100px rgba(15,23,42,0.28);
+            animation: reveal 0.85s ease;
+        }
+
+        #success h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            color: var(--ice-dark);
+            margin-bottom: 24px;
+        }
+
+        #success p {
+            font-size: 1.5rem;
+            color: #334155;
+            font-weight: 500;
+        }
+
+        @keyframes reveal {
+            from {
+                transform: translateY(70px) scale(0.9);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Floating hearts -->
+    <script>
+        for (let i = 0; i < 24; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💙';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDelay = Math.random() * 9 + 's';
+            heart.style.fontSize = 18 + Math.random() * 24 + 'px';
+            document.body.appendChild(heart);
+        }
+    </script>
+
+    <div class="banner">
+        <h1>Will you be my Valentine,<br>Mr. Piyush Gupta?</h1>
+    </div>
+
+    <button class="evasive-btn" style="left: 22%; top: 56%;">Yes</button>
+    <button class="evasive-btn" style="left: 72%; top: 56%;">No</button>
+
+    <button id="realBtn" onclick="celebrate()">
+        Being your valentine is the sole purpose of my life
+    </button>
+
+    <div id="success">
+        <h2>And just like that… 💞</h2>
+        <p>Turns out, this was always meant to be 💞</p>
+    </div>
+
+    <script>
+        const evasiveButtons = document.querySelectorAll('.evasive-btn');
+        const triggerDistance = 160;
+
+        document.addEventListener('mousemove', (e) => {
+            evasiveButtons.forEach(btn => {
+                const rect = btn.getBoundingClientRect();
+                const btnX = rect.left + rect.width / 2;
+                const btnY = rect.top + rect.height / 2;
+
+                const distance = Math.hypot(e.clientX - btnX, e.clientY - btnY);
+
+                if (distance < triggerDistance) {
+                    const angle = Math.atan2(btnY - e.clientY, btnX - e.clientX);
+                    let newX = btnX + Math.cos(angle) * 220;
+                    let newY = btnY + Math.sin(angle) * 220;
+
+                    newX = Math.max(30, Math.min(newX, window.innerWidth - 140));
+                    newY = Math.max(120, Math.min(newY, window.innerHeight - 140));
+
+                    btn.style.left = `${newX}px`;
+                    btn.style.top = `${newY}px`;
+                }
+            });
+        });
+
+        function celebrate() {
+            document.querySelector('.banner').style.display = 'none';
+            document.querySelectorAll('.evasive-btn').forEach(b => b.style.display = 'none');
+            document.getElementById('realBtn').style.display = 'none';
+            document.getElementById('success').style.display = 'block';
+            document.body.style.background = 'linear-gradient(135deg, #e0f2fe, #f8fafc)';
+        }
+    </script>
+
+</body>
+</html>
